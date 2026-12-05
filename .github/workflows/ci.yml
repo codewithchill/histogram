@@ -1,0 +1,222 @@
+name: Multi-OS C23 CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Default to read-only everywhere; only the report job gets write access.
+permissions:
+  contents: read
+
+jobs:
+  build-native:
+    name: Build (${{ matrix.os_name }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os_name: Linux
+            slug: linux
+            runner: ubuntu-latest
+            bin_path: ./build/app
+          - os_name: macOS
+            slug: macos
+            runner: macos-latest
+            bin_path: ./build/app
+          - os_name: Windows
+            slug: windows
+            runner: windows-latest
+            bin_path: ./build/Release/app.exe
+
+    # Git Bash is preinstalled on Windows, so one shell works on all 3 OSes.
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure & Build
+        id: build
+        continue-on-error: true
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+
+      - name: Smoke Test
+        id: smoke
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: ${{ matrix.bin_path }}
+
+      - name: Record OS Status
+        if: always()
+        run: |
+          BUILD_RES=$([ "${{ steps.build.outcome }}" = "success" ] && echo "pass" || echo "fail")
+          if [ "$BUILD_RES" = "fail" ]; then
+            SMOKE_RES="skipped"
+          elif [ "${{ steps.smoke.outcome }}" = "success" ]; then
+            SMOKE_RES="pass"
+          else
+            SMOKE_RES="fail"
+          fi
+          printf '{"os":"%s","build":"%s","smoke":"%s"}\n' \
+            "${{ matrix.os_name }}" "$BUILD_RES" "$SMOKE_RES" > "status-${{ matrix.slug }}.json"
+
+      - name: Upload Status Artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: status-${{ matrix.slug }}
+          path: status-${{ matrix.slug }}.json
+          retention-days: 1
+
+      - name: Enforce Job Result
+        if: steps.build.outcome != 'success' || steps.smoke.outcome != 'success'
+        run: exit 1
+
+  build-freebsd:
+    name: Build (FreeBSD)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build & Smoke Test in FreeBSD VM
+        id: vm
+        continue-on-error: true
+        uses: vmactions/freebsd-vm@v1
+        with:
+          usesh: true
+          cache-after-prepare: true
+          prepare: |
+            pkg install -y cmake ninja
+          run: |
+            BUILD_RES="fail"
+            SMOKE_RES="skipped"
+            if cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build; then
+              BUILD_RES="pass"
+              if ./build/app; then
+                SMOKE_RES="pass"
+              else
+                SMOKE_RES="fail"
+              fi
+            fi
+            printf '{"os":"FreeBSD","build":"%s","smoke":"%s"}\n' \
+              "$BUILD_RES" "$SMOKE_RES" > status-freebsd.json
+            [ "$BUILD_RES" = "pass" ] && [ "$SMOKE_RES" = "pass" ]
+
+      - name: Fallback Status if VM Crashed
+        if: always()
+        run: |
+          if [ ! -f status-freebsd.json ]; then
+            echo '{"os":"FreeBSD","build":"fail","smoke":"skipped"}' > status-freebsd.json
+          fi
+
+      - name: Upload Status Artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: status-freebsd
+          path: status-freebsd.json
+          retention-days: 1
+
+      - name: Enforce Job Result
+        if: steps.vm.outcome != 'success'
+        run: exit 1
+
+  build-openbsd:
+    name: Build (OpenBSD)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build & Smoke Test in OpenBSD VM
+        id: vm
+        continue-on-error: true
+        uses: vmactions/openbsd-vm@v1
+        with:
+          usesh: true
+          cache-after-prepare: true
+          prepare: |
+            pkg_add cmake ninja
+          run: |
+            BUILD_RES="fail"
+            SMOKE_RES="skipped"
+            if cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build; then
+              BUILD_RES="pass"
+              if ./build/app; then
+                SMOKE_RES="pass"
+              else
+                SMOKE_RES="fail"
+              fi
+            fi
+            printf '{"os":"OpenBSD","build":"%s","smoke":"%s"}\n' \
+              "$BUILD_RES" "$SMOKE_RES" > status-openbsd.json
+            [ "$BUILD_RES" = "pass" ] && [ "$SMOKE_RES" = "pass" ]
+
+      - name: Fallback Status if VM Crashed
+        if: always()
+        run: |
+          if [ ! -f status-openbsd.json ]; then
+            echo '{"os":"OpenBSD","build":"fail","smoke":"skipped"}' > status-openbsd.json
+          fi
+
+      - name: Upload Status Artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: status-openbsd
+          path: status-openbsd.json
+          retention-days: 1
+
+      - name: Enforce Job Result
+        if: steps.vm.outcome != 'success'
+        run: exit 1
+
+  # Job Summary, README Update & Optional Custom Alert
+  report:
+    name: Summary & README Status
+    needs: [build-native, build-freebsd, build-openbsd]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download All Status Artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: status-*
+          path: ci-statuses
+          merge-multiple: true
+
+      - name: Write Job Summary & Update README
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/update_readme.py
+
+      - name: Commit Updated README
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "chore(ci): update OS status table [skip ci]"
+            git push
+          fi
+
+      # Optional custom alert (uncomment after adding DISCORD_WEBHOOK_URL secret)
+      # - name: Notify Discord on Failure
+      #   if: contains(needs.*.result, 'failure')
+      #   env:
+      #     WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      #     RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      #   run: |
+      #     curl -fsS -H "Content-Type: application/json" \
+      #       -d "{\"content\":\"C23 CI failed on **${{ github.ref_name }}**: ${RUN_URL}\"}" \
+      #       "$WEBHOOK"
