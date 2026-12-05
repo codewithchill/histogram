@@ -1,4 +1,4 @@
 CompileFlags:
-  Add: [-std=c23, -xc]
+  Add: [-std=c17, -xc]
 Completion:
   HeaderInsertion: Never

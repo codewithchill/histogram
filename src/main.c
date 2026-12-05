@@ -1,6 +1,6 @@
 #include <std.h>
 
-constexpr auto SAMPLE_COUNT = 16;
+#define SAMPLE_COUNT 16
 
 int main() {
   f32 data[SAMPLE_COUNT];

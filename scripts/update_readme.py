@@ -32,7 +32,7 @@ def icon(state: str) -> str:
 now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
 summary_lines = [
-    "## Multi-OS C23 CI Results",
+    "## Multi-OS C17 CI Results",
     "",
     "| OS | Compile | Smoke Test |",
     "|---|---|---|",

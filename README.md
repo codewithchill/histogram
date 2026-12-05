@@ -1,4 +1,4 @@
-# **C23 Implementation**
+# **C17 Implementation**
 
 **Author**: **`Swarnadeep Paul`**
 

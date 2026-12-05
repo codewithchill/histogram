@@ -37,9 +37,9 @@
 
 _Static_assert(CHAR_BIT == 8,
                "Cannot Compile for archtectures other that 1 byte = 8 bits!");
-// _Static_assert(sizeof(float) == 4, "`float` type must be of 32 bits!");
-// _Static_assert(sizeof(double) == 8, "`double` type must be of 64 bits!");
-// _Static_assert(sizeof(long float) == 16, "`long float` type must be of 128 bits!");
+_Static_assert(sizeof(float) == 4, "`float` type must be of 32 bits!");
+_Static_assert(sizeof(double) == 8, "`double` type must be of 64 bits!");
+_Static_assert(sizeof(long double) == 16, "`long float` type must be of 128 bits!");
 
 typedef int8_t i8;
 typedef int16_t i16;
@@ -51,10 +51,14 @@ typedef uint16_t u16;
 typedef uint32_t u32;
 typedef uint64_t u64;
 
-typedef _Float16 f16;
-typedef _Float32 f32;
-typedef _Float64 f64;
-typedef _Float128 f128;
+// typedef _Float16 f16;
+// typedef _Float32 f32;
+// typedef _Float64 f64;
+// typedef _Float128 f128;
+
+typedef float f32;
+typedef double f64;
+typedef long double f128;
 
 /* TODO */
 // typedef _Decimal64 d64;
