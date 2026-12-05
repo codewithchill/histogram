@@ -14,6 +14,11 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
 )
 
 add_executable(app ${SOURCES})
+if(CMAKE_C_STANDARD EQUAL 99)
+  set(STD_YEAR 1999)
+else()
+  math(EXPR STD_YEAR "2000 + ${CMAKE_C_STANDARD}")
+endif()
 
 # target_include_directories(app PRIVATE
 #     "${CMAKE_CURRENT_SOURCE_DIR}/include"
@@ -23,12 +28,15 @@ add_executable(app ${SOURCES})
 # enable_testing()
 # add_test(NAME basic_run COMMAND app)
 
+target_compile_definitions(app PRIVATE STD_REQUIRED_C_VER=${STD_YEAR})
+
 if(MSVC)
+    target_compile_definitions(app PRIVATE STD_QUIET)
     target_compile_options(app PRIVATE
       /W4 /WX
       /Zc:__STDC__
       /Zc:preprocessor
-      # /experimental:c11atomics
+      /experimental:c11atomics
     )
 else()
     target_compile_options(app PRIVATE -Wall -Wextra -Wpedantic -Werror)

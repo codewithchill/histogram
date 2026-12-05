@@ -1,39 +1,84 @@
-#pragma once
+#ifndef INCLUDE_STD_H
+#define INCLUDE_STD_H
 
-#ifndef _STD_H_
-#define _STD_H_
+#if defined(__cplusplus)
+#  error "std.h is a C header and cannot be compiled as C++."
+#endif
+
+#if defined(__STDC_HOSTED__) && (__STDC_HOSTED__ == 0)
+#  error "std.h requires a hosted C implementation."
+#endif
+
+#if defined(__clang__)              /* clang, Apple clang, clang-cl, ICX */
+#  define STD_CC_CLANG 1
+#  define STD_CC_GCC   0
+#  define STD_CC_MSVC  0
+#elif defined(__GNUC__)             /* GCC (and compilers that mimic it) */
+#  define STD_CC_CLANG 0
+#  define STD_CC_GCC   1
+#  define STD_CC_MSVC  0
+#elif defined(_MSC_VER)
+#  define STD_CC_CLANG 0
+#  define STD_CC_GCC   0
+#  define STD_CC_MSVC  1
+#else
+#  define STD_CC_CLANG 0
+#  define STD_CC_GCC   0
+#  define STD_CC_MSVC  0
+#endif
 
 #include <assert.h>
-#include <complex.h>
 #include <ctype.h>
 #include <errno.h>
-#include <fenv.h>
 #include <float.h>
-#include <inttypes.h>
-#include <iso646.h>
 #include <limits.h>
 #include <locale.h>
 #include <math.h>
 #include <setjmp.h>
 #include <signal.h>
-#include <stdalign.h>
 #include <stdarg.h>
-#include <stdatomic.h>
-#include <stdbit.h>
-#include <stdbool.h>
-#include <stdckdint.h>
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdnoreturn.h>
 #include <string.h>
-#include <tgmath.h>
-#include <threads.h>
 #include <time.h>
-#include <uchar.h>
-#include <wchar.h>
-#include <wctype.h>
+
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199409L
+#   include <iso646.h>
+#   include <wchar.h>
+#   include <wctype.h>
+#endif
+
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
+#   if !defined(__STDC_NO_COMPLEX__)
+#       include <complex.h>
+#   endif
+
+#   include <fenv.h>
+#   include <inttypes.h>
+#   include <stdbool.h>
+#   include <stdint.h>
+#   include <tgmath.h>
+#endif
+
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+#   if !defined(__STDC_NO_ATOMICS__)
+#       include <stdatomic.h>
+#   endif
+
+#   if !defined(__STDC_NO_THREADS__)
+#       include <threads.h>
+#   endif
+
+#   include <stdalign.h>
+#   include <stdnoreturn.h>
+#   include <uchar.h>
+#endif
+
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
+#    include <stdbit.h>
+#    include <stdckdint.h>
+#endif
 
 _Static_assert(CHAR_BIT == 8,
                "Cannot Compile for archtectures other that 1 byte = 8 bits!");
@@ -73,4 +118,4 @@ typedef size_t usize;
     thrd_sleep(&duration, NULL);                                               \
   } while (0)
 
-#endif
+#endif /* INCLUDE_STD_H */
