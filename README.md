@@ -21,7 +21,6 @@
 
 ```bash
 cmake -S . -B build/
-cd build
-make
-./app
+cmake --build build/
+./build/app
 ```
