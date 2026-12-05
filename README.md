@@ -8,13 +8,13 @@
 <!-- CI-STATUS:START -->
 | OS | Compile | Smoke Test | Overall |
 |---|---|---|---|
-| **Linux** | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | [![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47504132246) |
-| **macOS** | ![Fail](https://img.shields.io/badge/fail-cb2431?style=flat-square) | ![Skipped](https://img.shields.io/badge/skipped-lightgrey?style=flat-square) | [![Fail](https://img.shields.io/badge/fail-cb2431?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47504132246) |
-| **Windows** | ![Fail](https://img.shields.io/badge/fail-cb2431?style=flat-square) | ![Skipped](https://img.shields.io/badge/skipped-lightgrey?style=flat-square) | [![Fail](https://img.shields.io/badge/fail-cb2431?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47504132246) |
-| **FreeBSD** | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | [![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47504132246) |
-| **OpenBSD** | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | [![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47504132246) |
+| **Linux** | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | [![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47515692980) |
+| **macOS** | ![Fail](https://img.shields.io/badge/fail-cb2431?style=flat-square) | ![Skipped](https://img.shields.io/badge/skipped-lightgrey?style=flat-square) | [![Fail](https://img.shields.io/badge/fail-cb2431?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47515692980) |
+| **Windows** | ![Fail](https://img.shields.io/badge/fail-cb2431?style=flat-square) | ![Skipped](https://img.shields.io/badge/skipped-lightgrey?style=flat-square) | [![Fail](https://img.shields.io/badge/fail-cb2431?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47515692980) |
+| **FreeBSD** | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | [![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47515692980) |
+| **OpenBSD** | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | ![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square) | [![Pass](https://img.shields.io/badge/pass-2ea44f?style=flat-square)](https://github.com/codewithchill/histogram/actions/runs/47515692980) |
 
-*Last updated: 2026-12-05 09:28 UTC ([view run](https://github.com/codewithchill/histogram/actions/runs/47504132246))*
+*Last updated: 2026-12-05 11:42 UTC ([view run](https://github.com/codewithchill/histogram/actions/runs/47515692980))*
 <!-- CI-STATUS:END -->
 
 ## Current Compilation in Ubuntu: 
