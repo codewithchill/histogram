@@ -72,4 +72,4 @@ if README_PATH.exists():
         replacement = f"{START_MARKER}\n" + "\n".join(readme_lines) + f"\n{END_MARKER}"
         README_PATH.write_text(pattern.sub(replacement, content, count=1), encoding="utf-8")
     else:
-        print("Warning: CI-STATUS markers not found in README.md; skipping README edit.")
+        print("Warning: CI-STATUS markers not found in README.md.")

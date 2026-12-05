@@ -24,7 +24,12 @@ add_executable(app ${SOURCES})
 # add_test(NAME basic_run COMMAND app)
 
 if(MSVC)
-    target_compile_options(app PRIVATE /W4 /WX /Zc:__STDC__ /Zc:preprocessor)
+    target_compile_options(app PRIVATE
+      /W4 /WX
+      /Zc:__STDC__
+      /Zc:preprocessor
+      # /experimental:c11atomics
+    )
 else()
     target_compile_options(app PRIVATE -Wall -Wextra -Wpedantic -Werror)
 endif()
