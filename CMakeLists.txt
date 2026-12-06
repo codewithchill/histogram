@@ -28,6 +28,7 @@ endif()
 # enable_testing()
 # add_test(NAME basic_run COMMAND app)
 
+target_link_libraries(app PRIVATE m)
 target_compile_definitions(app PRIVATE STD_REQUIRED_C_VER=${STD_YEAR})
 
 if(MSVC)
