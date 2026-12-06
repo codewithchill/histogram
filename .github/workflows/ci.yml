@@ -28,14 +28,17 @@ jobs:
             slug: linux
             runner: ubuntu-latest
             bin_path: ./build/app
+
           - os_name: macOS
             slug: macos
             runner: macos-latest
             bin_path: ./build/app
-          - os_name: Windows
-            slug: windows
-            runner: windows-latest
-            bin_path: ./build/Release/app.exe
+
+          # TODO:
+          # - os_name: Windows
+          #   slug: windows
+          #   runner: windows-latest
+          #   bin_path: ./build/Release/app.exe
 
     # Git Bash is preinstalled on Windows, so one shell works on all 3 OSes.
     defaults:

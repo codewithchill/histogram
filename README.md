@@ -27,5 +27,5 @@ cmake --build build/
 
 ```bash
 # While development
-find . -type f \( -name '*.c' -o -name '*.h' \) | entr -c bash -c "printf '\033[3J'; cmake --build build/ && ./build/app"
+find ./src/ ./include/ -type f \( -name '*.c' -o -name '*.h' \) | entr -cc bash -c "cmake -S . -B build && cmake --build build/ && ./build/app"
 ```
