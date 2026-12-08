@@ -84,7 +84,7 @@ void print_histogram(const f32 *restrict data, const usize data_len,
   }
   printf("\n");
   printf("\n━ Data\t\tMin: %.3f\tMax: %.3f", data_min, data_max);
-  printf("\n━ Bucket\tMin: %.0f\t\tMax: %.0f", bucket_min, bucket_max);
+  printf("\n━ Bucket\tMin: %.0f\tMax: %.0f", bucket_min, bucket_max);
   printf("\n━ Rows: %zu\tCols: %zu\n", rows, cols);
   free(buckets);
 }

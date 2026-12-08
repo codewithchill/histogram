@@ -4,6 +4,14 @@
 #include "config.h"
 
 int main(void) {
+/*
+int main(i32 argc, char** argv) {
+  printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+  for (int i = 0; i < argc; i++) {
+    printf("[%02"PRIi32"]: %s\n", i, argv[i]);
+  }
+  printf("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+*/
   srand(time(NULL));
 
   f32 data[SAMPLE_COUNT];
